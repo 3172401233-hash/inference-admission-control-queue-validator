@@ -1,0 +1,14 @@
+{
+  "name": "inference-admission-control-queue-validator",
+  "version": "1.0.0",
+  "description": "按租户与优先级分层的推理服务准入控制模拟验证器（纯模拟，不调用推理引擎）",
+  "type": "module",
+  "engines": {
+    "node": ">=24.16.0"
+  },
+  "scripts": {
+    "test": "node --test",
+    "start": "node src/cli.js"
+  },
+  "license": "MIT"
+}

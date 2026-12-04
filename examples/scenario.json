@@ -1,0 +1,18 @@
+{
+  "starvationThreshold": 6,
+  "replicas": [
+    { "id": "r1", "slots": 2 }
+  ],
+  "events": [
+    { "at": 0, "type": "enqueue", "requestId": "a1", "tenant": "tenant-a", "priority": 0, "duration": 10, "deadline": 40 },
+    { "at": 0, "type": "enqueue", "requestId": "b1", "tenant": "tenant-b", "priority": 1, "duration": 10, "deadline": 40 },
+    { "at": 0, "type": "enqueue", "requestId": "a2", "tenant": "tenant-a", "priority": 1, "duration": 4, "deadline": 40 },
+    { "at": 0, "type": "enqueue", "requestId": "slow", "tenant": "tenant-c", "priority": 2, "duration": 2, "deadline": 2 },
+    { "at": 0, "type": "enqueue", "requestId": "d1", "tenant": "tenant-d", "priority": 2, "duration": 3, "deadline": 40 },
+    { "at": 0, "type": "enqueue", "requestId": "d2", "tenant": "tenant-d", "priority": 2, "duration": 3, "deadline": 40 },
+    { "at": 1, "type": "cancel", "requestId": "a2" },
+    { "at": 2, "type": "scaleOut", "replicaId": "r2", "slots": 2 },
+    { "at": 6, "type": "failure", "replicaId": "r1" },
+    { "at": 7, "type": "scaleOut", "replicaId": "r3", "slots": 1 }
+  ]
+}
